@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive lab exploring quantum computing, Shor's algorithm, and post-quantum encryption.">
+  <title>Quantum Cybersecurity · Quantum Lab</title>
+  <link rel="stylesheet" href="/style.css"><script src="/script.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="#overview" class="brand"><span class="brand-mark">✧</span><span>QUANTUM<span class="brand-light">LAB</span><small>SECURITY RESEARCH</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <a class="nav-link active" href="#overview"><span>◈</span> Overview <i></i></a>
+      <a class="nav-link" href="#simulator"><span>⌘</span> Shor's Simulator</a>
+      <a class="nav-link" href="#comparison"><span>▧</span> RSA vs. Quantum</a>
+      <a class="nav-link" href="#pqc"><span>⬡</span> Post-Quantum Crypto</a>
+      <a class="nav-link" href="#history"><span>◷</span> Simulation History</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="side-icon">⚛</div>
+      <div><strong>Interactive Lab</strong><p>Qubit states & cryptography.</p></div>
+    </div>
+    <div class="side-foot"><span class="status-dot"></span> <span id="server-status">Checking system</span><span class="version">v2.0</span></div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div class="breadcrumbs">WORKSPACE <span>/</span> <b>OVERVIEW</b></div>
+      <div class="top-right">
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle Light and Dark Theme">
+          <span class="theme-icon">◐</span> <span class="theme-text">Dark Mode</span>
+        </button>
+        <span class="top-status"><span class="status-dot"></span> EDUCATIONAL ENVIRONMENT</span>
+        <a href="#about" class="help" aria-label="About this lab">?</a>
+        <div class="avatar">QL</div>
+      </div>
+    </header>
+    <div class="content" id="overview">
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow"><span class="tiny-cross">✦</span> THE QUANTUM SECURITY PROJECT</div>
+          <h1>Explore the quantum frontier<span>.</span></h1>
+          <p>Understand how quantum computing is reshaping the future of encryption.</p>
+        </div>
+        <div class="heading-badge"><span class="status-dot"></span> INTERACTIVE LEARNING LAB</div>
+      </div>
+
+      <!-- Hero Section with Interactive 3D Bloch Sphere -->
+      <section class="hero" id="about">
+        <div class="hero-copy">
+          <div class="pill"><span>✧</span> THE FUTURE OF CRYPTOGRAPHY</div>
+          <h2>Encryption is evolving.<br><em>So should we.</em></h2>
+          <p>Quantum computers could break the encryption that protects our digital world. Explore the algorithms behind the threat—and the ideas building a safer future.</p>
+          <div class="hero-actions">
+            <a href="#simulator" class="button primary">Launch simulator <span>↗</span></a>
+            <a href="#comparison" class="button secondary">Simulate RSA attack <span>→</span></a>
+          </div>
+          <div class="hero-note"><span>◉</span> Drag the 3D Bloch sphere to rotate qubit state |ψ⟩. Click gates to perturb it.</div>
+        </div>
+
+        <div class="hero-art-container">
+          <div class="bloch-card">
+            <div class="bloch-header">
+              <span class="bloch-title">INTERACTIVE BLOCH SPHERE</span>
+              <span id="bloch-state-text" class="bloch-badge">|ψ⟩ = 1.00|0⟩ + 0.00|1⟩</span>
+            </div>
+            <canvas id="bloch-canvas" width="340" height="230"></canvas>
+            <div class="bloch-controls">
+              <button id="gate-h" class="gate-btn" title="Hadamard: Creates equal superposition">Gate H</button>
+              <button id="gate-x" class="gate-btn" title="Pauli-X: Bit flip |0⟩ <-> |1⟩">Gate X</button>
+              <button id="gate-z" class="gate-btn" title="Pauli-Z: Phase flip">Gate Z</button>
+              <button id="gate-reset" class="gate-btn reset-btn" title="Reset to ground state |0⟩">Reset |0⟩</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">YOUR LEARNING WORKSPACE</div>
+          <h2>Start exploring <span>↗</span></h2>
+          <p>From foundational concepts to hands-on quantum simulations.</p>
+        </div>
+        <span class="section-counter">01 — 04</span>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- 01 Shor's Algorithm Simulator with Interactive Steppable Circuit & Waveform -->
+        <section class="panel simulator-card" id="simulator">
+          <div class="panel-top">
+            <div class="icon-box cyan">⌘</div>
+            <span class="tag cyan-tag">INTERACTIVE SIMULATION</span>
+            <span class="panel-index">01 / 04</span>
+          </div>
+          <h3>Shor's Algorithm Simulator</h3>
+          <p>See how a quantum computer factors numbers by discovering the period $r$ of $a^x \pmod N$.</p>
+          <div class="divider"></div>
+
+          <div class="sim-body">
+            <div class="sim-controls">
+              <label for="number">NUMBER TO FACTOR <span>ⓘ</span></label>
+              <div class="input-row">
+                <input id="number" type="number" min="2" max="999" value="15">
+                <button id="run" class="button primary">Run simulation <span>→</span></button>
+              </div>
+              <p class="hint">Try 15, 21, 35, 77, 143, 323, or any number under 999.</p>
+
+              <div class="steps-label">THE QUANTUM PROCESS <span id="active-step-indicator">CLICK GATES TO STEP</span></div>
+              <div class="mini-steps" id="circuit-steps-list">
+                <span class="step-pill" data-step="0"><b>01</b> Superposition</span>
+                <span class="step-pill" data-step="1"><b>02</b> Modular Exp (Oracle)</span>
+                <span class="step-pill" data-step="2"><b>03</b> Quantum Fourier Transform</span>
+                <span class="step-pill" data-step="3"><b>04</b> Measurement & Post-processing</span>
+              </div>
+            </div>
+
+            <!-- Steppable Interactive Circuit -->
+            <div class="circuit-wrap">
+              <div class="circuit-title">
+                <span>INTERACTIVE CIRCUIT</span>
+                <span class="live-dot" id="circuit-status">● CLICK GATES TO INSPECT</span>
+              </div>
+              <svg class="circuit" id="interactive-circuit" viewBox="0 0 390 165" role="img" aria-label="Interactive circuit">
+                <g class="wire"><path d="M36 35 H370 M36 78 H370 M36 121 H370"/></g>
+                <g class="wire-label"><text x="4" y="39">|0⟩</text><text x="4" y="82">|0⟩</text><text x="4" y="125">|1⟩</text></g>
+                <!-- Gate 0: H (Superposition) -->
+                <g class="gate gate-interactive" id="circuit-gate-0" data-step="0" tabindex="0" role="button" aria-label="Gate H: Superposition">
+                  <rect x="62" y="19" width="31" height="32" rx="4"/>
+                  <rect x="62" y="62" width="31" height="32" rx="4"/>
+                  <text x="72" y="40">H</text><text x="72" y="83">H</text>
+                </g>
+                <!-- Gate 1: Modular Exp Oracle -->
+                <g class="gate purple gate-interactive" id="circuit-gate-1" data-step="1" tabindex="0" role="button" aria-label="Oracle: Modular Exponentiation">
+                  <rect x="130" y="19" width="70" height="118" rx="5"/>
+                  <text x="142" y="75">U<tspan baseline-shift="sub" font-size="8">f</tspan></text>
+                  <text x="138" y="93" font-size="8">aˣ mod N</text>
+                </g>
+                <!-- Gate 2: QFT -->
+                <g class="gate blue gate-interactive" id="circuit-gate-2" data-step="2" tabindex="0" role="button" aria-label="QFT: Quantum Fourier Transform">
+                  <rect x="237" y="19" width="57" height="75" rx="5"/>
+                  <text x="244" y="61">QFT</text>
+                </g>
+                <!-- Gate 3: Measurement -->
+                <g class="gate gate-interactive" id="circuit-gate-3" data-step="3" tabindex="0" role="button" aria-label="Measurement">
+                  <rect x="330" y="19" width="31" height="32" rx="4"/>
+                  <rect x="330" y="62" width="31" height="32" rx="4"/>
+                  <text x="337" y="41">◠</text><text x="337" y="84">◠</text>
+                </g>
+                <g class="circuit-bottom">
+                  <text x="60" y="158">01 SUPERPOS</text>
+                  <text x="145" y="158">02 ORACLE</text>
+                  <text x="250" y="158">03 QFT</text>
+                  <text x="325" y="158">04 MEASURE</text>
+                </g>
+              </svg>
+              <div class="circuit-footer" id="circuit-gate-explanation">
+                <span><i></i> Click any gate above to inspect the quantum transformation</span>
+                <span>STEP READY</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quantum Fourier Transform Spectrum Oscilloscope Canvas -->
+          <div class="spectrum-container" id="spectrum-box">
+            <div class="spectrum-header">
+              <span class="spectrum-title">PERIOD FINDING SPECTRUM (QFT OSCILLOSCOPE)</span>
+              <span id="spectrum-stats" class="spectrum-stats">Period r: awaiting simulation</span>
+            </div>
+            <canvas id="spectrum-canvas" width="600" height="100"></canvas>
+            <div class="spectrum-legend">
+              <span>Peaks correspond to constructive quantum interference at multiples of $s / r$.</span>
+            </div>
+          </div>
+
+          <div id="result" class="result" aria-live="polite">
+            <span class="result-icon">✧</span>
+            <span>Ready to explore? Run a simulation to factor N and visualize Shor's period.</span>
+          </div>
+          <div id="step-log" class="step-log"></div>
+        </section>
+
+        <!-- Right Column: RSA vs Quantum & Post-Quantum -->
+        <div class="right-column">
+          <!-- 02 RSA vs Quantum Attack Simulator & Lock Breaker -->
+          <section class="panel feature-card" id="comparison">
+            <div class="panel-top">
+              <div class="icon-box violet">▧</div>
+              <span class="tag violet-tag">THE QUANTUM THREAT</span>
+              <span class="panel-index">02 / 04</span>
+            </div>
+            <h3>RSA vs. Quantum</h3>
+            <p>Compare classical factoring difficulty against Shor's polynomial-time period-finding speedup.</p>
+
+            <div class="comparison-visual">
+              <div>
+                <span class="compare-icon">⌑</span>
+                <small>CLASSICAL RSA</small>
+                <strong>p × q = N</strong>
+                <span>Trapdoor one-way</span>
+              </div>
+              <div class="versus">VS</div>
+              <div>
+                <span class="compare-icon quantum">✧</span>
+                <small>SHOR'S ALGORITHM</small>
+                <strong>N → p, q</strong>
+                <span>O((log N)³) QFT</span>
+              </div>
+            </div>
+
+            <!-- Lock Breaker Animated Race Display -->
+            <div class="race-box" id="race-box">
+              <div class="race-header">
+                <span class="race-title">FACTORING SPEED COMPARISON (2048-bit RSA)</span>
+                <span id="lock-icon" class="lock-icon">🔒 LOCKED</span>
+              </div>
+              <div class="race-row">
+                <div class="race-label"><span>Classical Supercomputer</span><b id="classical-time">~300 Trillion Years</b></div>
+                <div class="progress-bar"><div class="progress-fill classical w-min"></div></div>
+              </div>
+              <div class="race-row">
+                <div class="race-label"><span>Quantum (Shor's QFT)</span><b id="quantum-time">~8 Hours (Cracked)</b></div>
+                <div class="progress-bar"><div class="progress-fill quantum w-full" id="quantum-progress-fill"></div></div>
+              </div>
+            </div>
+
+            <div class="rsa-demo">
+              <label for="message">TRY TOY RSA KEYGEN & ENCRYPT</label>
+              <div class="input-row">
+                <input id="message" value="Hello quantum" maxlength="128" aria-label="Message to encrypt">
+                <button id="encrypt" class="small-button">Encrypt →</button>
+              </div>
+              <div id="rsa-result" class="demo-output" aria-live="polite"></div>
+              <button id="decrypt" class="text-button hidden">Decrypt with private key →</button>
+            </div>
+          </section>
+
+          <!-- 03 Post-Quantum Cryptography -->
+          <section class="panel feature-card pqc-card" id="pqc">
+            <div class="panel-top">
+              <div class="icon-box green">⬡</div>
+              <span class="tag green-tag">THE NEXT FRONTIER</span>
+              <span class="panel-index">03 / 04</span>
+            </div>
+            <h3>Post-Quantum Cryptography</h3>
+            <p>Meet the new generation of algorithms (NIST FIPS 203/204) designed to withstand quantum attacks.</p>
+            <div class="pqc-types">
+              <div>
+                <span>◈</span>
+                <strong>Lattice-based (ML-KEM)</strong>
+                <small>Hard vector problems in high dimensions</small>
+              </div>
+              <div>
+                <span>⌗</span>
+                <strong>Hash-based (SLH-DSA)</strong>
+                <small>Signatures built from collision resistance</small>
+              </div>
+            </div>
+            <button id="exchange" class="link-action">Explore noisy key exchange <span>↗</span></button>
+            <div id="exchange-result" class="demo-output" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- 04 Simulation History -->
+      <section class="panel history-card" id="history">
+        <div class="history-head">
+          <div class="icon-box blue-icon">◷</div>
+          <div>
+            <div class="eyebrow">YOUR ACTIVITY</div>
+            <h3>Simulation history</h3>
+            <p>Your latest quantum experiments, recorded in persistent local storage.</p>
+          </div>
+          <button id="refresh" class="refresh">↻ &nbsp; Refresh</button>
+          <span class="panel-index">04 / 04</span>
+        </div>
+        <div id="history-list" class="history-list" aria-live="polite">
+          <div class="empty-history">
+            <span>◷</span>
+            <div><strong>No simulations yet</strong><p>Run your first simulation to see it here.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>✧ &nbsp; QUANTUMLAB <i> / </i> EXPLORING THE IMPACT OF QUANTUM COMPUTING</span>
+        <span>BUILT FOR CURIOUS MINDS &nbsp; ✦</span>
+      </footer>
+    </div>
+  </main>
+</div>
+</body>
+</html>
